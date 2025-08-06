@@ -1,0 +1,448 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Objects;
+import java.util.Scanner;
+
+
+
+  public interface user {
+
+       void signUp();
+
+}
+
+
+///////////////////////////////////////////////////////////////////////////
+
+
+   public class chef implements user {
+    ArrayList<HashMap<String,Object>>chefinfo=new ArrayList<>();
+    Scanner input =new Scanner(System.in);
+    customer objectCustomer;
+     String chefName;
+
+
+     public chef(customer c){
+         this.objectCustomer=c;
+        HashMap<String,Object>chef1=new HashMap<>();
+        chef1.put("Name" ,"Fares");
+        chef1.put("Age",25);
+        chef1.put("Id",1);
+        chefinfo.add(chef1);
+
+         HashMap<String,Object>chef2=new HashMap<>();
+         chef2.put("Name" ,"Mohammed");
+         chef2.put("Age",23);
+         chef2.put("Id",2);
+         chefinfo.add(chef2);
+
+         HashMap<String,Object>chef3=new HashMap<>();
+         chef3.put("Name" ,"Ali");
+         chef3.put("Age",25);
+         chef3.put("Id",3);
+         chefinfo.add(chef3);
+
+     }
+
+     public void signUp() {
+         System.out.println("please enter your id");
+         int userId=input.nextInt();
+         input.nextLine();
+         boolean alreadyExists =false;
+         for (HashMap<String,Object> chef: chefinfo) {
+             int id = (int) chef.get("Id");
+             if (id == userId) {
+                 alreadyExists = true;
+                 break;
+             }
+         }
+
+             if (alreadyExists){
+                 System.out.println("you have already sign up");
+             }
+             else {
+                 System.out.println(" please enter your name ");
+                 chefName = input.nextLine();
+                 System.out.println("please enter your age");
+                 int chefAge = input.nextInt();
+
+                 HashMap<String, Object> newChef = new HashMap<>();
+                 newChef.put("Name", chefName);
+                 newChef.put("Age", chefAge);
+                 newChef.put("Id",userId);
+                 chefinfo.add(newChef);
+                 System.out.println("you have been signed up successfully .");
+
+
+              System.out.println("Name   "+chefName);
+              System.out.println("Age  "+chefAge);
+              System.out.println("Id  "+userId);
+
+         }
+     }
+   // is cooking after making the order
+
+
+   void viewOrder(){
+     objectCustomer.listOrder();
+   }
+
+   void  assignOrderNumber(){
+         System.out.println("what is number of order you need");
+         int numOrder=input.nextInt();
+         objectCustomer.listOrder(numOrder);
+   }
+
+     boolean iscooked(){
+
+
+
+
+         if(objectCustomer.numberOrder<= 100){
+             System.out.println("your order is done");
+        }
+        else {
+             System.out.println("your order isn't done ");
+        }
+          return true;
+     }
+
+
+}
+
+
+///////////////////////////////////////////////////////////////////////////////
+
+ public class waiter implements user {
+      ArrayList<HashMap<String,Object>> wInfo = new ArrayList<>();
+      Scanner input=new Scanner(System.in);
+      customer object1;
+     customer cust ;
+
+      public waiter(customer cust){
+          this.object1=cust;
+          this.cust=cust;
+          HashMap<String ,Object>waiter1=new HashMap<>();
+          waiter1.put("name","Fares");
+          waiter1.put("age",19);
+          waiter1.put("id",1);
+          wInfo.add(waiter1);
+
+          HashMap<String ,Object>waiter2=new HashMap<>();
+          waiter2.put("name","Abdelrahamn");
+          waiter2.put("age",17);
+          waiter2.put("id",2);
+          wInfo.add(waiter2);
+
+          HashMap<String ,Object>waiter3=new HashMap<>();
+          waiter3.put("name","Ali");
+          waiter3.put("age",18);
+          waiter3.put("id",3);
+          wInfo.add(waiter3);
+      }
+
+      public void signUp() {
+          System.out.println("enter your id");
+          int userId=input.nextInt();
+          input.nextLine();
+
+          boolean alreadyExist =false;
+          for (HashMap<String,Object> waiters:wInfo){
+              int id=(int) waiters.get("id");
+              if (id==userId){
+                  alreadyExist=true;
+                  break;
+              }
+          }
+          if (alreadyExist){
+              System.out.println("you have already sign up");
+          }
+          else {
+              System.out.println("enter your name ");
+              String wName=input.nextLine();
+              System.out.println("enter your age ");
+              int wAge=input.nextInt();
+              System.out.println("you have been signed up successfully");
+
+              HashMap<String,Object> newWaiter=new HashMap<>();
+              newWaiter.put("name",wName);
+              newWaiter.put("age",wAge);
+              newWaiter.put("id",userId);
+              wInfo.add(newWaiter);
+
+
+              System.out.println("name  "+wName);
+              System.out.println("age  "+wAge);
+              System.out.println("id  "+userId);
+          }
+
+
+      }
+
+      chef object ;
+
+
+
+
+      void viewOrder() {
+          object1.listOrder();
+      }
+
+      boolean checkDelivrey() {
+          if (object.iscooked()) {
+              System.out.println("you shold delivrey the order");
+          return true;
+          } else {
+              System.out.println(" wait until order be ready");
+              return false;
+          }
+
+         }
+
+      }
+
+
+
+
+
+
+
+
+
+
+//////////////////////////////////////////////
+
+
+
+
+
+
+public class dishes {
+    String  nameDishes ;
+    int priceDishes;
+    int price2Dishes;
+    String sizeDishes;
+    String size2Dishes;
+    int numberOrder;
+
+    public dishes(String nameDishes,int priceDishes,String sizeDishes,int price2Dishes,String size2Dishes){
+        this.nameDishes=nameDishes;
+        this.priceDishes=priceDishes;
+        this.sizeDishes=sizeDishes;
+        this.price2Dishes=price2Dishes;
+        this.size2Dishes=size2Dishes;
+    }
+
+
+}
+
+
+
+/////////////////////////////////////////////
+
+
+
+
+
+
+  public class customer implements user {
+        int customerId;
+        String customerName;
+        int numberOrder;
+        String nameDishes;
+        String sizeDishes;
+        ArrayList<HashMap<String,Object>> cInfo = new ArrayList<>();
+        ArrayList<dishes> menu = new ArrayList<>();
+        Scanner input =new Scanner(System.in);
+        ArrayList<ArrayList<String>> itemsOrder = new ArrayList<>();
+
+        //        public customer(int numberOrder) {
+        //            this();
+        //            this.numberOrder = numberOrder;
+        //
+        //        }
+
+        int getNumberOrder(){
+             numberOrder=input.nextInt();
+           System.out.print("Number Of Order Is  ");
+           return numberOrder;
+
+        }
+        String getNameDishes(){
+            return nameDishes;
+        }
+
+       String getSizeDishes(){
+            return sizeDishes;
+        }
+//
+//        public customer(int userId, int customerId, String customerName) {
+//            this();
+//            this.customerId = customerId;
+//        }
+
+        public customer(String nameDishes, int priceDishes, String sizeDishes,int price2Dishes,String size2Dishes) {
+            this();
+            menu.add(new dishes("meat", 100, "S",150,"L"));
+            menu.add(new dishes("chicken", 80, "S",120,"L"));
+            menu.add(new dishes("salad", 30, "S",60,"L"));
+            menu.add(new dishes("rice", 50, "S",75,"L"));
+            menu.add(new dishes("soup", 25, "S",50,"L"));
+            menu.add(new dishes("vegetable", 10, "S",20,"L"));
+
+
+        }
+
+        public customer(){
+           HashMap<String,Object> customer1=new HashMap<>();
+            customer1.put("name","Ahmed");
+            customer1.put("age",30);
+            customer1.put("id",1);
+          cInfo.add(customer1);
+
+            HashMap<String,Object> customer2=new HashMap<>();
+            customer2.put("name","khaled");
+            customer2.put("age",27);
+            customer2.put("id",2);
+            cInfo.add(customer2);
+
+            HashMap<String,Object> customer3=new HashMap<>();
+            customer3.put("name","Fares");
+            customer3.put("age",30);
+            customer3.put("id",3);
+            cInfo.add(customer3);
+        }
+
+
+        //check if he has been sign up ever;
+
+
+
+        public void signUp() {
+            System.out.println("please enter your id");
+            int userId=input.nextInt();
+            input.nextLine();
+            boolean alreadyExist = false;
+            for(HashMap<String,Object> customer:cInfo) {
+                int id = (int) customer.get("id");
+                if (id == userId) {
+                    alreadyExist = true;
+                    break;
+                }
+                }
+            if (alreadyExist){
+                System.out.println("you have already sign up");
+            }
+            else {
+                System.out.println("enter your name");
+                String cNames=input.nextLine();
+                System.out.println("enter your age");
+                int cAge=input.nextInt();
+
+                HashMap<String,Object>newCustomer=new HashMap<>();
+                newCustomer.put("name",cNames);
+                newCustomer.put("age",cAge);
+                newCustomer.put("id",userId);
+                cInfo.add(newCustomer);
+                System.out.println("you have been signed up successfully .");
+
+
+                 System.out.println("name  "+cNames);
+                 System.out.println("age  "+cAge);
+                 System.out.println("id  "+userId);
+            }
+
+
+
+
+
+
+
+         }
+        void printMenu() {
+            System.out.println("let's look at menu");
+            for (dishes dish : menu) {
+                System.out.println(dish.nameDishes + "  " + dish.priceDishes + "  " + dish.sizeDishes +"  "+dish.price2Dishes+"   "+dish.size2Dishes);
+
+            }
+
+        }
+
+
+        void makeOrder() {
+            Scanner input = new Scanner(System.in);
+            System.out.println("enter the dish name");
+            nameDishes = input.nextLine();
+            System.out.println("enter the dish size");
+            sizeDishes = input.nextLine();
+            ArrayList<String> itemOrder = new ArrayList<>();
+            itemOrder.add(nameDishes);
+            itemOrder.add(sizeDishes);
+            itemsOrder.add(itemOrder);
+
+
+        }
+        void listOrder() {
+            System.out.println("All Orders:");
+            for (int i = 0; i < itemsOrder.size(); i++) {
+                ArrayList<String> item = itemsOrder.get(i);
+                System.out.println("Order #" + (i + 1) + " => Dish: " + item.get(0) + " | Size: " + item.get(1));
+            }
+        }
+
+       void listOrder(int orderNumber){
+               if (orderNumber - 1 < itemsOrder.size()) {
+                   ArrayList<String> item = itemsOrder.get(orderNumber - 1);
+                   System.out.println("Order #" + orderNumber + " => Dish: " + item.get(0) + " | Size: " + item.get(1));
+               } else {
+                   System.out.println("No order found with number: " + orderNumber);
+               }
+           }
+       }
+
+
+
+
+
+
+
+
+////////////////////////////////////////
+
+
+
+
+
+public class Main {
+
+    public static void main(String[] args){
+
+  customer ob = new customer("food",50,"m",100,"l");
+
+       ob.signUp();
+       ob.printMenu();
+       ob.makeOrder();
+       ob.makeOrder();
+       ob.makeOrder();
+       ob.listOrder();
+
+       chef ob2=new chef(ob);
+       ob2.signUp();
+        ob2.viewOrder();
+        ob2.assignOrderNumber();
+        ob2.iscooked();
+
+
+
+        waiter ob3=new waiter(ob);
+        ob3.signUp();
+        ob3.viewOrder();
+        ob3.checkDelivrey();
+
+
+    }
+
+}
+
+
+
